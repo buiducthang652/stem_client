@@ -1,17 +1,25 @@
 'use client'
 
-import HomeHero from '@/components/HomeHero'
-import HomeNewsList from '@/components/HomeNewsList'
-import { usePathname } from 'next/navigation'
+import StemHero from '@/components/StemHero'
+import StemStatistics from '@/components/StemStatistics'
+import StemPrograms from '@/components/StemPrograms'
+import StemAwards from '@/components/StemAwards'
+import StemFees from '@/components/StemFees'
+import StemPartners from '@/components/StemPartners'
+import StemCTA from '@/components/StemCTA'
+import StemSponsors from '@/components/StemSponsors'
 
 export default function Home() {
-  const pathname = usePathname()
-  const lng = pathname.split('/')[1]
-
   return (
-    <main>
-      <HomeHero locale={lng} />
-      <HomeNewsList locale={lng} />
+    <main className="min-h-screen bg-white">
+      <StemHero />
+      {/* <StemStatistics /> */}
+      <StemPrograms />
+      <StemAwards />
+      <StemFees />
+      <StemPartners />
+      <StemSponsors />
+      <StemCTA />
     </main>
   )
-} 
+}

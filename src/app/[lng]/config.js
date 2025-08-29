@@ -6,9 +6,9 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params: { lng } }) {
   return {
-    title: lng === 'vi' ? 'SSHE2025 - Hội nghị khoa học quốc tế' : 'SSHE2025 - International Conference',
+    title: lng === 'vi' ? 'HNUE Olympic STEM 2025 - Cuộc thi HNUE Olympic STEM' : 'HNUE Olympic STEM 2025 - STEM Olympic Competition',
     description: lng === 'vi' 
-      ? 'Hội nghị khoa học quốc tế về Khoa học Xã hội, Nhân văn và Giáo dục lần thứ 2'
-      : 'The 2nd International Conference on Social Sciences, Humanities and Education'
+      ? 'Cuộc thi HNUE Olympic STEM 2025 dành cho học sinh THPT trên toàn quốc, tổ chức bởi Trường Đại học Sư phạm Hà Nội'
+      : 'HNUE Olympic STEM 2025 competition for high school students nationwide, organized by Hanoi National University of Education'
   }
 } 

@@ -4,14 +4,17 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { generateStaticParams, generateMetadata } from './config'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ 
+  subsets: ['latin', 'vietnamese'],
+  display: 'swap',
+})
 
 export { generateStaticParams, generateMetadata }
 
 export default function RootLayout({ children, params: { lng } }) {
   return (
     <html lang={lng}>
-      <body className={inter.className}>
+      <body className={`${inter.className} antialiased`}>
         <div className="min-h-screen flex flex-col">
           <Header />
           <main className="flex-grow pt-16 sm:pt-20">
