@@ -1,4 +1,4 @@
-import axiosInstance from './axios';
+import { postsService } from './strapi.service';
 
 /**
  * Get news list with pagination and filters
@@ -17,23 +17,38 @@ export const getNewsList = async ({
   danhmuc = '',
   locale = 'vi',
 }) => {
-  const params = {
-    'pagination[page]': page,
-    'pagination[pageSize]': pageSize,
-    'filters[title][$containsi]': search,
-    'sort': ['updatedAt:desc', 'ngay_dang:desc', 'publishedAt:desc'],
-    'populate': '*'
-  };
-
-  if (danhmuc) {
-    params['filters[danhmuc][$eq]'] = danhmuc;
-  }
-
   try {
-    const response = await axiosInstance.get('/news', { params });
+    console.log('Getting news list with params:', { page, pageSize, search, danhmuc, locale });
+    
+    // Use the new Strapi service with fallback logic
+    const response = await postsService.getPostsWithFallback(locale, page, pageSize);
+    
+    // Filter by search and category if needed
+    let filteredData = response?.data || [];
+    
+    if (search && search.trim() !== '') {
+      filteredData = filteredData.filter(post => 
+        post.title?.toLowerCase().includes(search.toLowerCase()) ||
+        post.content?.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+    
+    if (danhmuc && danhmuc.trim() !== '') {
+      filteredData = filteredData.filter(post => 
+        post.category === danhmuc || post.danhmuc === danhmuc
+      );
+    }
+    
     return {
-      data: response?.data,
-      meta: response?.meta
+      data: filteredData,
+      meta: response?.meta || {
+        pagination: {
+          page: page,
+          pageSize: pageSize,
+          pageCount: Math.ceil(filteredData.length / pageSize),
+          total: filteredData.length
+        }
+      }
     };
   } catch (error) {
     console.error('Error fetching news:', error);
@@ -49,12 +64,11 @@ export const getNewsList = async ({
  */
 export const getNewsById = async (id, locale = 'vi') => {
   try {
-    const response = await axiosInstance.get(`/news/${id}`, {
-      params: { 
-        'populate': '*'
-      },
-    });
-    return response.data;
+    console.log('Getting news detail with id:', id, 'and locale:', locale);
+    
+    // Use the new Strapi service with fallback logic
+    const response = await postsService.getPostByIdWithFallback(id, locale);
+    return response?.data;
   } catch (error) {
     console.error('Error fetching news detail:', error);
     throw error;

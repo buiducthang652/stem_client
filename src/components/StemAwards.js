@@ -56,16 +56,16 @@ export default function StemAwards() {
       textColor: 'text-blue-700'
     },
     {
-      title: lng === 'vi' ? 'GIẢI PHỤ' : 'ENCOURAGEMENT AWARD',
-      quantity: lng === 'vi' ? '...' : '40% of teams',
-      prize: lng === 'vi' ? 'Giải khuyến khích' : 'Encouragement Prize',
+      title: lng === 'vi' ? 'GIẢI PHỤ' : 'SECONDARY PRIZE',
+      quantity: lng === 'vi' ? '...' : '...',
+      prize: lng === 'vi' ? 'Giải phụ' : 'Secondary Prize',
       benefits: lng === 'vi'
-        ? [ 'Giấy chứng nhận của Trường ĐH Sư phạm Hà Nội']
+        ? ['Giấy chứng nhận của Trường ĐH Sư phạm Hà Nội']
         : ['Certificate from Hanoi National University of Education'],
-      color: 'from-blue-400 to-indigo-500',
-      icon: '🏆',
-      bgColor: 'from-blue-50 to-indigo-50',
-      textColor: 'text-blue-700'
+      color: 'from-green-400 to-emerald-500',
+      icon: '�️',
+      bgColor: 'from-green-50 to-emerald-50',
+      textColor: 'text-green-700'
     }
   ]
 

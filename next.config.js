@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['localhost', 'sshe2025.hnue.edu.vn'],
+    domains: ['localhost', 'stem.hnue.edu.vn'],
   },
   reactStrictMode: true,
   webpack: (config) => {

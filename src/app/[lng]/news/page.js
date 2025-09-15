@@ -1,4 +1,4 @@
-import NewsList from '@/components/NewsList'
+import NewsListClient from '@/components/NewsListClient'
 
 export function generateMetadata({ params: { lng } }) {
   return {
@@ -9,6 +9,7 @@ export function generateMetadata({ params: { lng } }) {
   }
 }
 
-export default function NewsPage() {
-  return <NewsList />
+export default function NewsPage({ params }) {
+  const { lng } = params;
+  return <NewsListClient lng={lng} />
 } 

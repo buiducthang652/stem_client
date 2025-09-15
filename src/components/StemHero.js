@@ -2,10 +2,13 @@
 
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
+import { useHome } from '@/hooks/useHome'
 
 export default function StemHero() {
   const pathname = usePathname()
   const lng = pathname.split('/')[1]
+  const { homeData, isLoading, error, getDescriptionText } = useHome(lng)
+  const announcement = homeData?.data?.contestAnnouncement
 
   return (
     <section className="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white overflow-hidden">
@@ -32,7 +35,7 @@ export default function StemHero() {
                 />
               </div>
             </div>
-            
+
             <div className="flex flex-col items-center">
               <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-xl bg-white/90 flex items-center justify-center overflow-hidden shadow-lg">
                 <img
@@ -46,69 +49,79 @@ export default function StemHero() {
 
           {/* Competition Badge */}
           <div className="mb-8 mx-1">
-            <span className="bg-yellow-400 text-black px-6 py-3 rounded-full font-bold text-sm uppercase tracking-wide shadow-lg">
-              🏆 HNUE OLYMPIC STEM 2025
+            <span className="bg-yellow-400 text-black px-4 sm:px-6 py-2 sm:py-3 rounded-full font-bold text-xs sm:text-sm uppercase tracking-wide shadow-lg inline-block text-center leading-tight">
+              🏆 HNUE OLYMPIC<br className="sm:hidden" /> STEM 2025
             </span>
           </div>
 
           {/* Theme */}
           <div className="mb-6 mx-1">
-            <span className="bg-green-500 text-white px-6 py-2 rounded-full font-semibold text-base shadow-lg">
-              {lng === 'vi' 
-                ? 'Shaping a Green Future - Kiến tạo tương lai xanh'
-                : 'Shaping a Green Future'
-              }
+            <span className="bg-green-500 text-white px-4 sm:px-6 py-2 rounded-full font-semibold text-sm sm:text-base shadow-lg inline-block text-center leading-tight">
+              Shaping a Green Future<br className="sm:hidden" />
+              <span className="sm:inline"> - </span>Kiến tạo tương lai xanh
             </span>
           </div>
 
           {/* Main Title */}
           <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-            {lng === 'vi' 
-              ? 'CUỘC THI HNUE OLYMPIC STEM'
-              : 'STEM OLYMPIC COMPETITION'
-            }
+            {announcement?.mainTitle || ''}
           </h1>
 
           {/* Subtitle */}
           <p className="text-xl lg:text-2xl text-blue-100 mb-8 max-w-4xl mx-auto leading-relaxed">
-            {lng === 'vi'
-              ? 'Cuộc thi HNUE Olympic STEM 2025 dành cho học sinh Tiểu học, THCS, THPT trên toàn quốc, tổ chức bởi Trường Đại học Sư phạm Hà Nội'
-              : 'HNUE Olympic STEM 2025 competition for primary, secondary and high school students nationwide, organized by Hanoi National University of Education'
-            }
+            {getDescriptionText(announcement?.description) || ''}
           </p>
-          
-          {/* Registration Deadline */}
-          <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 mb-8 inline-block">
-            <div className="flex items-center justify-center mb-2">
-              <svg className="w-6 h-6 text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-white font-semibold text-lg">
-                {lng === 'vi' ? 'Hạn chót đăng ký' : 'Registration Deadline'}
-              </span>
-            </div>
-            <p className="text-yellow-300 text-xl font-bold">
-              {lng === 'vi' 
-                ? '24:00 ngày 30/9/2025'
-                : '24:00 on September 30, 2025'
-              }
-            </p>
-          </div>
 
-          {/* Action Button */}
-          <div className="mb-12">
-            <a 
-              href="https://STEM.hnue.edu.vn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-8 py-4 bg-white text-indigo-600 font-bold text-lg rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 hover:bg-yellow-50"
-            >
-              <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-              </svg>
-              {lng === 'vi' ? 'ĐĂNG KÝ NGAY' : 'REGISTER NOW'}
-            </a>
-          </div>
+          {/* Registration Deadline */}
+          {announcement?.isVisibleDeadline && (
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 mb-8 inline-block">
+              <div className="flex items-center justify-center mb-2">
+                <svg className="w-6 h-6 text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span className="text-white font-semibold text-lg">
+                  {announcement?.deadlineTitle || ''}
+                </span>
+              </div>
+              <p className="text-yellow-300 text-xl font-bold">
+                {announcement?.deadlineDate || ''}
+              </p>
+              {announcement?.note && (
+                <p className="text-sm text-yellow-100 mt-2 italic">
+                  {announcement.note}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Action Buttons */}
+          {announcement?.isVisible && (
+            <div className="mb-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href={announcement?.registerButtonLink || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 bg-white text-indigo-600 font-bold text-lg rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 hover:bg-yellow-50"
+              >
+                <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                {announcement?.registerButtonText || ''}
+              </a>
+
+              <a
+                href={announcement?.downloadButtonLink || "#"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 bg-green-500 text-white font-bold text-lg rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 hover:bg-green-600"
+              >
+                <svg className="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                {announcement?.downloadButtonText || ''}
+              </a>
+            </div>
+          )}
 
           {/* Statistics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-8 border-t border-white/20">

@@ -47,16 +47,12 @@ export default function NewsList({ category = null }) {
   }
 
   const categoryTitles = {
-    cooperation: t('news.categories.cooperation'),
-    training: t('news.categories.training'),
-    projects: t('news.categories.projects'),
-    networks: t('news.categories.networks')
+    news: lng === 'vi' ? 'Tin tức' : 'News',
+    images: lng === 'vi' ? 'Hình ảnh' : 'Images'
   }
 
-  // Lọc các menu items dựa trên cấu hình
-  const filteredCategories = Object.entries(categoryTitles).filter(([key]) => 
-    NEWS_MENU_CONFIG.menuItems[key]
-  )
+  // Lọc các menu items - đơn giản hóa thành 2 category
+  const filteredCategories = Object.entries(categoryTitles)
 
   if (loading || isLoading) {
     return (
@@ -71,24 +67,48 @@ export default function NewsList({ category = null }) {
   }
 
   return (
-    <section className="py-16 bg-gray-50 min-h-screen">
+    <section className="py-8 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
       <div className="container mx-auto px-4">
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            {category ? categoryTitles[category] : t('news.latest')}
+        {/* Header Section */}
+        <div className="text-center mb-12">
+          <div className="inline-block mb-6">
+            <span className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-bold text-sm uppercase tracking-wider shadow-lg">
+              📰 {lng === 'vi' ? 'Tin tức' : 'News'}
+            </span>
+          </div>
+          <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+            {category ? categoryTitles[category] : (lng === 'vi' ? 'TIN TỨC MỚI NHẤT' : 'LATEST NEWS')}
           </h1>
-          <div className="flex gap-4 flex-wrap">
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            {lng === 'vi'
+              ? 'Cập nhật thông tin mới nhất về cuộc thi HNUE Olympic STEM 2025 và các hoạt động liên quan'
+              : 'Stay updated with the latest information about HNUE Olympic STEM 2025 competition and related activities'
+            }
+          </p>
+        </div>
+
+        {/* Category Navigation */}
+        <div className="flex justify-center mb-12">
+          <div className="bg-white rounded-2xl p-2 shadow-lg border border-gray-100 inline-flex gap-2 flex-wrap">
             <Link 
               href={`/${lng}/news`}
-              className={`px-4 py-2 rounded-full ${!category ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'} hover:bg-blue-700 hover:text-white transition-colors`}
+              className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+                !category 
+                  ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md transform scale-105' 
+                  : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+              }`}
             >
-              {t('news.all')}
+              {lng === 'vi' ? 'Tất cả' : 'All'}
             </Link>
             {filteredCategories.map(([key, value]) => (
               <Link
                 key={key}
-                href={key === 'news' ? `/${lng}/news` : `/${lng}/news/${key}`}
-                className={`px-4 py-2 rounded-full ${category === key ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-700'} hover:bg-blue-700 hover:text-white transition-colors`}
+                href={`/${lng}/news/${key}`}
+                className={`px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${
+                  category === key 
+                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md transform scale-105' 
+                    : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                }`}
               >
                 {value}
               </Link>
@@ -96,66 +116,115 @@ export default function NewsList({ category = null }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 tablet:grid-cols-2 laptop:grid-cols-3 desktop:grid-cols-4">
+        {/* News Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {news.map((item) => (
             <article 
               key={item.id}
-              className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300"
+              className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 overflow-hidden hover:-translate-y-2"
             >
               <Link href={`/${lng}/news/${item.documentId}`}>
-                <div className="relative h-40 rounded-t-lg overflow-hidden">
+                <div className="relative h-48 overflow-hidden">
                   <Image
                     src={buildImageUrl(item.thumbnail?.url)}
                     alt={item.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                     priority={item.id <= 4}
-                    className="object-cover"
+                    className="object-cover group-hover:scale-110 transition-transform duration-500"
                     loading={item.id <= 4 ? "eager" : "lazy"}
                     quality={75}
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   <div className="absolute top-4 left-4">
-                    <span className="inline-block bg-blue-600 text-white text-sm px-3 py-1 rounded-full">
-                      {categoryTitles[item.category] || t('news.categories.news')}
+                    <span className="inline-flex items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                      <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clipRule="evenodd" />
+                      </svg>
+                      {categoryTitles[item.category] || (lng === 'vi' ? 'Tin tức' : 'News')}
                     </span>
                   </div>
                 </div>
-                <div className="p-4">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 hover:text-blue-600 transition-colors duration-200">
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors duration-300 leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-gray-600 text-sm line-clamp-2">
+                  <p className="text-gray-600 text-sm line-clamp-2 mb-4 leading-relaxed">
                     {item.excerpt || item.description}
                   </p>
-                  <time className="text-sm text-gray-500">
-                    {new Date(Math.max(new Date(item.ngay_dang || 0), new Date(item.updatedAt || 0), new Date(item.publishedAt || 0))).toLocaleDateString(lng === 'vi' ? 'vi-VN' : 'en-US', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric'
-                    })}
-                  </time>
+                  <div className="flex items-center justify-between">
+                    <time className="text-xs text-gray-500 bg-gray-50 px-3 py-1 rounded-full">
+                      {new Date(Math.max(new Date(item.ngay_dang || 0), new Date(item.updatedAt || 0), new Date(item.publishedAt || 0))).toLocaleDateString(lng === 'vi' ? 'vi-VN' : 'en-US', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                      })}
+                    </time>
+                    <div className="text-blue-600 group-hover:text-purple-600 transition-colors duration-300">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
                 </div>
               </Link>
             </article>
           ))}
-        </div>
+        </div>        {/* Empty State */}
+        {!loading && !isLoading && news.length === 0 && (
+          <div className="text-center py-20">
+            <div className="max-w-md mx-auto bg-white rounded-3xl p-12 shadow-lg border border-gray-100">
+              <div className="mb-8">
+                <div className="w-32 h-32 mx-auto bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center">
+                  <svg className="w-16 h-16 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                  </svg>
+                </div>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                {lng === 'vi' ? 'Chưa có tin tức nào' : 'No news available'}
+              </h3>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                {lng === 'vi' 
+                  ? 'Tin tức về cuộc thi HNUE Olympic STEM 2025 sẽ được cập nhật sớm. Vui lòng theo dõi thường xuyên để không bỏ lỡ thông tin quan trọng.'
+                  : 'News about HNUE Olympic STEM 2025 competition will be updated soon. Please check back regularly for important updates.'
+                }
+              </p>
+              <div className="space-y-4">
+                <Link 
+                  href={`/${lng}`}
+                  className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-full hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                >
+                  <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                  {lng === 'vi' ? 'Về trang chủ' : 'Back to home'}
+                </Link>
+                <div className="text-sm text-gray-500">
+                  {lng === 'vi' ? 'Hoặc theo dõi tại:' : 'Or follow us at:'}
+                  <br />
+                  <a href="https://STEM.hnue.edu.vn" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-purple-600 hover:underline font-semibold">
+                    STEM.hnue.edu.vn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
+        {/* Pagination */}
         {pagination && pagination.pageCount > 1 && (
-          <div className="mt-12 flex justify-center">
-            <div className="inline-flex rounded-md shadow-sm">
+          <div className="mt-16 flex justify-center">
+            <div className="bg-white rounded-2xl p-2 shadow-lg border border-gray-100 inline-flex">
               {Array.from({ length: pagination.pageCount }, (_, i) => (
                 <button
                   key={i + 1}
                   onClick={() => setPage(i + 1)}
-                  className={`relative inline-flex items-center px-4 py-2 text-sm font-medium ${
-                    i === 0 ? 'rounded-l-md' : ''
-                  } ${
-                    i === pagination.pageCount - 1 ? 'rounded-r-md' : ''
-                  } ${
+                  className={`relative inline-flex items-center px-6 py-3 text-sm font-semibold rounded-xl transition-all duration-300 ${
                     page === i + 1
-                      ? 'z-10 bg-blue-600 text-white'
-                      : 'bg-white text-gray-500 hover:bg-gray-50'
-                  } border border-gray-300`}
+                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md transform scale-105'
+                      : 'text-gray-600 hover:text-blue-600 hover:bg-blue-50'
+                  }`}
                 >
                   {i + 1}
                 </button>

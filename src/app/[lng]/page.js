@@ -18,7 +18,7 @@ export default function Home() {
       <StemAwards />
       <StemFees />
       <StemPartners />
-      <StemSponsors />
+      {/* <StemSponsors /> */}
       <StemCTA />
     </main>
   )

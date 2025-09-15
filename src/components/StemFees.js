@@ -62,30 +62,55 @@ export default function StemFees() {
   return (
     <section className="py-20 bg-gradient-to-br from-emerald-50 to-teal-100">
       <div className="container mx-auto px-6">
-{/* Total Cost Summary */}
-        <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-3xl p-8 text-white mb-16">
-          <div className="text-center">
-            <h3 className="font-display text-2xl font-bold mb-4">
-              {lng === 'vi' ? 'LỊCH THI' : 'SCHEDULE'}
+        {/* Competition Schedule - Simplified */}
+        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white mb-16 shadow-lg">
+          <div className="text-center mb-6">
+            <h3 className="text-3xl font-bold mb-4">
+              📅 {lng === 'vi' ? 'LỊCH THI' : 'COMPETITION SCHEDULE'}
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <div className="text-3xl font-black font-display text-green-400 mb-2">
-                  19/10/2025
-                </div>
-                <div className="text-gray-300">
-                  {lng === 'vi' ? 'Vòng Sơ loại - MIỄN PHÍ' : 'Preliminary Round - FREE'}
-                </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Qualifying Round */}
+            <div className="bg-white/10 rounded-xl p-6 text-center">
+              <div className="text-2xl font-bold text-green-300 mb-2">
+                19/10/2025
               </div>
-              <div>
-                <div className="text-3xl font-black font-display text-blue-400 mb-2">
-                  06-07/12/2025
-                </div>
-                <div className="text-gray-300">
-                  {lng === 'vi' ? 'Bán kết & Chung kết - 2.5M VNĐ' : 'Semi-final & Final - 2.5M VND'}
-                </div>
+              <h4 className="text-lg font-semibold mb-2">
+                {lng === 'vi' ? 'Vòng Sơ loại' : 'Preliminary Round'}
+              </h4>
+              <div className="bg-green-400 text-green-900 px-3 py-2 rounded-full text-sm font-bold inline-block leading-relaxed">
+                {lng === 'vi' ? 'MIỄN PHÍ' : 'FREE'}
               </div>
+              <p className="text-blue-100 text-sm mt-2">
+                {lng === 'vi' ? 'Thi trực tuyến' : 'Online Competition'}
+              </p>
             </div>
+
+            {/* Semi-final & Final */}
+            <div className="bg-white/10 rounded-xl p-6 text-center">
+              <div className="text-2xl font-bold text-orange-300 mb-2">
+                06-07/12/2025
+              </div>
+              <h4 className="text-lg font-semibold mb-2">
+                {lng === 'vi' ? 'Bán kết & Chung kết' : 'Semi-final & Final'}
+              </h4>
+              <div className="bg-orange-400 text-orange-900 px-3 py-1 rounded-full text-sm font-bold inline-block">
+                2.5M VNĐ
+              </div>
+              <p className="text-blue-100 text-sm mt-2">
+                {lng === 'vi' ? 'Thi trực tiếp tại HNUE' : 'In-person at HNUE'}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 text-center">
+            <p className="text-blue-100 text-sm">
+              {lng === 'vi'
+                ? '⚠️ Hạn đăng ký: 30/09/2025'
+                : '⚠️ Registration deadline: 30/09/2025'
+              }
+            </p>
           </div>
         </div>
 
@@ -96,7 +121,7 @@ export default function StemFees() {
               {lng === 'vi' ? '💰 Chi phí' : '💰 Fees'}
             </span>
           </div>
-          <h2 className="font-display text-4xl lg:text-5xl font-black text-gray-900 mb-6">
+          <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
             {lng === 'vi' 
               ? 'LỆ PHÍ THAM GIA'
               : 'PARTICIPATION FEES'
@@ -128,12 +153,12 @@ export default function StemFees() {
                 )}
               </div>
               
-              <h3 className="font-display font-black text-xl text-gray-900 mb-3">
+              <h3 className="text-xl font-bold text-gray-900 mb-3">
                 {fee.category}
               </h3>
               
               <div className="mb-4">
-                <div className={`text-4xl font-black font-display bg-gradient-to-r ${fee.color} bg-clip-text text-transparent`}>
+                <div className="text-4xl font-bold bg-gradient-to-r from-green-500 to-emerald-500 bg-clip-text text-transparent leading-relaxed min-h-[3rem] flex items-center">
                   {fee.amount}
                 </div>
                 <div className="text-gray-600 text-sm">
@@ -164,7 +189,7 @@ export default function StemFees() {
 
         {/* Payment Methods */}
         <div className="bg-white rounded-3xl p-8 shadow-lg">
-          <h3 className="font-display text-2xl font-black text-gray-900 mb-8 text-center">
+          <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">
             {lng === 'vi' ? 'PHƯƠNG THỨC THANH TOÁN' : 'PAYMENT METHODS'}
           </h3>
           
@@ -175,7 +200,7 @@ export default function StemFees() {
                 className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300"
               >
                 <div className="text-4xl mb-4">{method.icon}</div>
-                <h4 className="font-display font-bold text-gray-900 mb-3">
+                <h4 className="font-bold text-gray-900 mb-3">
                   {method.method}
                 </h4>
                 <p className="text-gray-600 text-sm">
